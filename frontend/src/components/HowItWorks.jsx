@@ -1,7 +1,8 @@
 'use client';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Search, UserCheck, CalendarRange, Award } from 'lucide-react';
+import { Search, UserCheck, CalendarRange, Award, Zap } from 'lucide-react';
+import { howItWorks, t as tr } from '@/lib/content';
 
 const iconMap = {
   'search': Search,
@@ -20,13 +21,11 @@ const stepColors = [
 export default function HowItWorks({ data = [], lang = 'uz' }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
-  const titles = {
-    uz: { title: 'Bu qanday ishlaydi?', subtitle: 'Atigi 4 oson qadamda kerakli ustani toping' },
-    ru: { title: 'Как это работает?', subtitle: 'Найдите нужного мастера всего за 4 простых шага' },
-    en: { title: 'How does it work?', subtitle: 'Find the right master in just 4 easy steps' },
+  const steps = data?.length ? data : howItWorks.fallback;
+  const t = {
+    title: tr(howItWorks.title, lang),
+    subtitle: tr(howItWorks.subtitle, lang),
   };
-
-  const t = titles[lang] || titles.uz;
 
   return (
     <section id="how-it-works" ref={ref} className="py-20 bg-white">
@@ -37,10 +36,10 @@ export default function HowItWorks({ data = [], lang = 'uz' }) {
           className="text-center mb-16"
         >
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary-50 text-primary-600 text-sm font-semibold mb-4">
-            {lang === 'ru' ? 'Процесс' : lang === 'en' ? 'Process' : 'Jarayon'}
+            {tr(howItWorks.badge, lang)}
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">{t.title}</h2>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto">{t.subtitle}</p>
+          {t.subtitle && <p className="text-lg text-gray-500 max-w-2xl mx-auto">{t.subtitle}</p>}
         </motion.div>
 
         <div className="relative">
@@ -48,7 +47,7 @@ export default function HowItWorks({ data = [], lang = 'uz' }) {
           <div className="hidden lg:block absolute top-24 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-primary-200 via-teal-200 via-amber-200 to-emerald-200" />
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {data.map((step, i) => {
+            {steps.map((step, i) => {
               const Icon = iconMap[step.icon] || Search;
               const colors = stepColors[i % stepColors.length];
 
@@ -84,6 +83,19 @@ export default function HowItWorks({ data = [], lang = 'uz' }) {
             })}
           </div>
         </div>
+
+        {/* Tezkor izohi */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.6 }}
+          className="mt-12 flex items-start gap-3 px-5 py-4 sm:px-6 sm:py-5 rounded-2xl bg-primary-50 border-l-4 border-primary-500"
+        >
+          <Zap size={20} className="text-primary-500 fill-primary-500 flex-shrink-0 mt-0.5" />
+          <p className="text-sm sm:text-base font-medium text-gray-700 leading-relaxed">
+            {tr(howItWorks.note, lang)}
+          </p>
+        </motion.div>
       </div>
     </section>
   );

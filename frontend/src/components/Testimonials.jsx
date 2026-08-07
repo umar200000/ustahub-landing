@@ -2,16 +2,16 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Star, Quote, MessageSquare } from 'lucide-react';
+import { testimonials as revContent, t as tr } from '@/lib/content';
 
 export default function Testimonials({ data = [], lang = 'uz' }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
-  const titles = {
-    uz: { title: 'Mijozlar fikrlari', subtitle: 'Bizning xizmatimizdan foydalangan mijozlar nima deydi' },
-    ru: { title: 'Отзывы клиентов', subtitle: 'Что говорят клиенты о нашем сервисе' },
-    en: { title: 'Client reviews', subtitle: 'What clients say about our service' },
+  const items = data?.length ? data : revContent.fallback;
+  const t = {
+    title: tr(revContent.title, lang),
+    subtitle: tr(revContent.subtitle, lang),
   };
-  const t = titles[lang] || titles.uz;
 
   const avatarColors = ['bg-blue-500', 'bg-violet-500', 'bg-amber-500', 'bg-emerald-500', 'bg-rose-500', 'bg-cyan-500'];
 
@@ -25,14 +25,14 @@ export default function Testimonials({ data = [], lang = 'uz' }) {
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-50 text-primary-600 text-sm font-semibold mb-4">
             <MessageSquare size={16} />
-            {lang === 'ru' ? 'Отзывы' : lang === 'en' ? 'Reviews' : 'Sharhlar'}
+            {tr(revContent.badge, lang)}
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">{t.title}</h2>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto">{t.subtitle}</p>
+          {t.subtitle && <p className="text-lg text-gray-500 max-w-2xl mx-auto">{t.subtitle}</p>}
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data.map((review, i) => (
+          {items.map((review, i) => (
             <motion.div
               key={review.id || i}
               initial={{ opacity: 0, y: 30 }}
@@ -58,7 +58,9 @@ export default function Testimonials({ data = [], lang = 'uz' }) {
                     className={j < review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}
                   />
                 ))}
-                <span className="text-xs text-gray-400 ml-1">({review.review_count})</span>
+                {review.review_count > 0 && (
+                  <span className="text-xs text-gray-400 ml-1">({review.review_count})</span>
+                )}
               </div>
 
               {/* Divider */}
@@ -70,7 +72,7 @@ export default function Testimonials({ data = [], lang = 'uz' }) {
                   <div>
                     <p className="text-sm font-semibold text-gray-900">{review.client_name}</p>
                     <p className="text-xs text-gray-400">
-                      {lang === 'ru' ? 'Мастер:' : lang === 'en' ? 'Master:' : 'Usta:'} {review.master_name}
+                      {tr(revContent.masterWord, lang)} {review.master_name}
                     </p>
                   </div>
                 </div>
@@ -83,6 +85,16 @@ export default function Testimonials({ data = [], lang = 'uz' }) {
             </motion.div>
           ))}
         </div>
+
+        {/* Narx disklaymeri */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.5 }}
+          className="mt-8 text-sm text-gray-400 text-center max-w-2xl mx-auto"
+        >
+          {tr(revContent.note, lang)}
+        </motion.p>
       </div>
     </section>
   );

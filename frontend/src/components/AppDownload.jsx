@@ -1,42 +1,19 @@
 'use client';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Smartphone, Bell, Shield, Zap } from 'lucide-react';
+import { Smartphone, Bell, Zap, MessageCircle, Repeat } from 'lucide-react';
+import { appSection, t as tr } from '@/lib/content';
+
+const benefitIcons = { zap: Zap, bell: Bell, chat: MessageCircle, repeat: Repeat };
 
 export default function AppDownload({ appLinks = [], lang = 'uz' }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
 
-  const titles = {
-    uz: {
-      title: 'Ilovani yuklab oling',
-      subtitle: "Bizning ilovamiz — sizning cho'ntagingizda shaxsiy yordamchi. Istalgan vaqtda, istalgan joyda usta toping.",
-      badge: 'Mobil ilova',
-      soon: '1-iyun 2026-dan',
-    },
-    ru: {
-      title: 'Скачайте приложение',
-      subtitle: 'Наше приложение — ваш личный помощник в кармане. Найдите мастера в любое время и в любом месте.',
-      badge: 'Мобильное приложение',
-      soon: 'С 1 июня 2026',
-    },
-    en: {
-      title: 'Download the app',
-      subtitle: 'Our app is your personal assistant in your pocket. Find a master anytime, anywhere.',
-      badge: 'Mobile app',
-      soon: 'From June 1, 2026',
-    },
+  const t = {
+    badge: tr(appSection.badge, lang),
+    title: tr(appSection.title, lang),
+    subtitle: tr(appSection.subtitle, lang),
   };
-
-  const t = titles[lang] || titles.uz;
-
-  const benefits = {
-    uz: ['Tezkor qidiruv', 'Xavfsiz to\'lov', 'Real-time bildirishnomalar'],
-    ru: ['Быстрый поиск', 'Безопасная оплата', 'Уведомления в реальном времени'],
-    en: ['Fast search', 'Secure payment', 'Real-time notifications'],
-  };
-
-  const b = benefits[lang] || benefits.uz;
-  const bIcons = [Zap, Shield, Bell];
 
   return (
     <section id="download" ref={ref} className="py-20 bg-white overflow-hidden">
@@ -87,16 +64,16 @@ export default function AppDownload({ appLinks = [], lang = 'uz' }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.3 }}
-                className="flex flex-wrap gap-4 mb-10"
+                className="flex flex-wrap gap-x-6 gap-y-3 mb-10"
               >
-                {b.map((benefit, i) => {
-                  const BIcon = bIcons[i];
+                {appSection.benefits.map((benefit, i) => {
+                  const BIcon = benefitIcons[benefit.icon] || Zap;
                   return (
                     <div key={i} className="flex items-center gap-2 text-white/80 text-sm">
-                      <div className="w-7 h-7 rounded-lg bg-primary-500/20 flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-lg bg-primary-500/20 flex items-center justify-center flex-shrink-0">
                         <BIcon size={14} className="text-primary-300" />
                       </div>
-                      {benefit}
+                      {tr(benefit, lang)}
                     </div>
                   );
                 })}
@@ -110,7 +87,7 @@ export default function AppDownload({ appLinks = [], lang = 'uz' }) {
                 className="flex flex-wrap gap-4"
               >
                 <motion.a
-                  href="https://apps.apple.com/us/app/ustahub/id6767654671"
+                  href="https://apps.apple.com/uz/app/ustahub/id6767654671"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.03, y: -2 }}
@@ -156,31 +133,37 @@ export default function AppDownload({ appLinks = [], lang = 'uz' }) {
               className="hidden lg:flex justify-center items-end"
             >
               <div className="relative flex items-end">
-                {/* Phone 1 - Home */}
+                {/* Phone 1 — bosh ekran. Skrinshotda Dynamic Island bor, CSS notch qo'shilmaydi. */}
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
                   className="relative z-20"
                 >
-                  <div className="w-[220px] h-[450px] bg-gradient-to-b from-gray-800 to-gray-900 rounded-[2.4rem] p-[8px] shadow-2xl border border-gray-700/50">
-                    <div className="w-full h-full rounded-[2rem] overflow-hidden bg-white">
-                      <img src="/images/app-home.jpg" alt="UstaHub Home" className="w-full h-full object-cover object-top" />
+                  <div className="w-[224px] rounded-[2.3rem] bg-gradient-to-b from-gray-700 via-gray-800 to-gray-900 p-[9px] shadow-2xl shadow-black/50 ring-1 ring-white/10">
+                    <div className="rounded-[1.75rem] overflow-hidden bg-white">
+                      <img
+                        src="/images/app-home.png"
+                        alt="UstaHub ilovasi — bosh ekran"
+                        className="block w-full h-auto"
+                      />
                     </div>
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-gray-900 rounded-b-xl" />
                   </div>
                 </motion.div>
 
-                {/* Phone 2 - Detail */}
+                {/* Phone 2 — usta sahifasi */}
                 <motion.div
                   animate={{ y: [0, -6, 0] }}
                   transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-                  className="relative z-10 -ml-12 mb-8"
+                  className="relative z-10 -ml-14 mb-8"
                 >
-                  <div className="w-[200px] h-[400px] bg-gradient-to-b from-gray-700 to-gray-800 rounded-[2.2rem] p-[7px] shadow-xl border border-gray-600/50">
-                    <div className="w-full h-full rounded-[1.8rem] overflow-hidden bg-white">
-                      <img src="/images/app-detail.jpg" alt="UstaHub Detail" className="w-full h-full object-cover object-top" />
+                  <div className="w-[202px] rounded-[2.1rem] bg-gradient-to-b from-gray-600 via-gray-700 to-gray-800 p-[8px] shadow-xl shadow-black/40 ring-1 ring-white/10 opacity-95">
+                    <div className="rounded-[1.6rem] overflow-hidden bg-white">
+                      <img
+                        src="/images/app-detail.png"
+                        alt="UstaHub ilovasi — usta sahifasi"
+                        className="block w-full h-auto"
+                      />
                     </div>
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-gray-800 rounded-b-xl" />
                   </div>
                 </motion.div>
 

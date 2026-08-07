@@ -3,15 +3,20 @@ import { useState, useEffect } from 'react';
 import { fetchAll } from '@/lib/api';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import Stats from '@/components/Stats';
+import Compare from '@/components/Compare';
 import Categories from '@/components/Categories';
+import Tezkor from '@/components/Tezkor';
 import HowItWorks from '@/components/HowItWorks';
 import Features from '@/components/Features';
+import RequestTypes from '@/components/RequestTypes';
+import Safety from '@/components/Safety';
 import AppDownload from '@/components/AppDownload';
-import LaunchCountdown from '@/components/LaunchCountdown';
 import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
+// Sahifadan olib qo'yilgan bloklar (fayllari saqlanib turibdi, keyin qaytarish oson):
+//   Stats           — soxta raqamlar o'rniga <Compare /> keldi
+//   LaunchCountdown — 1-iyun 2026 sanasi o'tib ketgan
 
 export default function Home() {
   const [data, setData] = useState(null);
@@ -44,36 +49,25 @@ export default function Home() {
     );
   }
 
-  if (!data) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center p-8 bg-white rounded-2xl shadow-xl max-w-md">
-          <div className="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-red-500 text-2xl">!</span>
-          </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Server bilan bog&apos;lanib bo&apos;lmadi</h2>
-          <p className="text-gray-500 mb-4">Backend serverni ishga tushiring: <code className="bg-gray-100 px-2 py-1 rounded text-sm">cd backend && npm run seed && npm start</code></p>
-          <button onClick={() => window.location.reload()} className="px-6 py-2.5 bg-primary-500 text-white rounded-xl font-medium hover:bg-primary-600 transition-colors">
-            Qayta urinish
-          </button>
-        </div>
-      </div>
-    );
-  }
+  // Backend javob bermasa ham sayt to'liq ko'rinadi — komponentlar
+  // src/lib/content.js dagi zaxira matnga tushadi.
+  const d = data || {};
 
   return (
     <main>
-      <Header settings={data.settings} lang={lang} onLangChange={setLang} />
-      <Hero data={data.hero} lang={lang} />
-      <Stats data={data.stats} lang={lang} />
-      <Categories data={data.categories} lang={lang} />
-      <HowItWorks data={data.howItWorks} lang={lang} />
-      <Features data={data.features} lang={lang} />
-      <Testimonials data={data.testimonials} lang={lang} />
-      <AppDownload appLinks={data.appLinks} lang={lang} />
-      <LaunchCountdown lang={lang} />
-      <FAQ data={data.faq} lang={lang} />
-      <Footer settings={data.settings} appLinks={data.appLinks} lang={lang} />
+      <Header settings={d.settings} lang={lang} onLangChange={setLang} />
+      <Hero data={d.hero} lang={lang} />
+      <Compare lang={lang} />
+      <Categories data={d.categories} lang={lang} />
+      <Tezkor lang={lang} />
+      <HowItWorks data={d.howItWorks} lang={lang} />
+      <Features data={d.features} lang={lang} />
+      <RequestTypes lang={lang} />
+      <Safety lang={lang} />
+      <Testimonials data={d.testimonials} lang={lang} />
+      <AppDownload appLinks={d.appLinks} lang={lang} />
+      <FAQ data={d.faq} lang={lang} />
+      <Footer settings={d.settings} appLinks={d.appLinks} lang={lang} />
     </main>
   );
 }

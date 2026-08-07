@@ -1,15 +1,24 @@
 'use client';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ShieldCheck, BadgeCheck, Wallet, Headset, Tag, Zap, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, BadgeCheck, Wallet, Headset, Tag, Zap, CheckCircle2,
+         Fingerprint, Layers, Star, LifeBuoy } from 'lucide-react';
+import { features as featContent, t as tr } from '@/lib/content';
 
 const iconMap = {
+  // yangi kalitlar
+  'myid': Fingerprint,
+  'free': Wallet,
+  'requests': Layers,
+  'star': Star,
+  'support': LifeBuoy,
+  'zap': Zap,
+  // eski kalitlar (bazadagi eski yozuvlar uchun)
   'shield-check': ShieldCheck,
   'badge-check': BadgeCheck,
   'credit-card': Wallet,
   'headphones': Headset,
   'tag': Tag,
-  'zap': Zap,
 };
 
 const cardAccents = [
@@ -24,12 +33,12 @@ const cardAccents = [
 export default function Features({ data = [], lang = 'uz' }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
-  const titles = {
-    uz: { title: 'Nega aynan UstaHub?', subtitle: 'Bizni boshqalardan ajratib turadigan afzalliklarimiz', badge: 'Afzalliklar' },
-    ru: { title: 'Почему именно UstaHub?', subtitle: 'Наши преимущества, которые выделяют нас', badge: 'Преимущества' },
-    en: { title: 'Why choose UstaHub?', subtitle: 'Our advantages that set us apart', badge: 'Advantages' },
+  const items = data?.length ? data : featContent.fallback;
+  const t = {
+    badge: tr(featContent.badge, lang),
+    title: tr(featContent.title, lang),
+    subtitle: tr(featContent.subtitle, lang),
   };
-  const t = titles[lang] || titles.uz;
 
   return (
     <section id="features" ref={ref} className="relative py-24 overflow-hidden">
@@ -74,7 +83,7 @@ export default function Features({ data = [], lang = 'uz' }) {
 
         {/* Cards grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {data.map((feature, i) => {
+          {items.map((feature, i) => {
             const Icon = iconMap[feature.icon] || ShieldCheck;
             const accent = cardAccents[i % cardAccents.length];
 

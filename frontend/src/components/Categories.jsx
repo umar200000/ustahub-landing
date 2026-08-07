@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Hammer, Car, Settings, Home, GraduationCap, HeartPulse, TrendingUp, Briefcase, ChevronRight, ArrowRight } from 'lucide-react';
+import { categories as catContent, t as tr } from '@/lib/content';
 
 const iconMap = {
   building: Hammer,
@@ -30,13 +31,14 @@ export default function Categories({ data = [], lang = 'uz' }) {
   const [activeCategory, setActiveCategory] = useState(null);
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
-  const titles = {
-    uz: { title: 'Xizmat turlari', subtitle: 'Sizga kerakli xizmatni oson toping', badge: 'Kategoriyalar' },
-    ru: { title: 'Виды услуг', subtitle: 'Легко найдите нужную услугу', badge: 'Категории' },
-    en: { title: 'Service types', subtitle: 'Easily find the service you need', badge: 'Categories' },
-  };
+  // Baza bo'sh bo'lsa — content.js dagi zaxira ro'yxat
+  const items = data?.length ? data : catContent.fallback;
 
-  const t = titles[lang] || titles.uz;
+  const t = {
+    badge: tr(catContent.badge, lang),
+    title: tr(catContent.title, lang),
+    subtitle: tr(catContent.subtitle, lang),
+  };
 
   return (
     <section id="categories" ref={ref} className="relative py-24 overflow-hidden">
@@ -75,19 +77,21 @@ export default function Categories({ data = [], lang = 'uz' }) {
 
         {/* Category grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {data.map((cat, i) => {
+          {items.map((cat, i) => {
             const Icon = iconMap[cat.icon] || Hammer;
-            const isActive = activeCategory === cat.id;
+            // Zaxira ro'yxatda id bo'lmaydi — indeks bilan ajratamiz
+            const uid = cat.id ?? `i${i}`;
+            const isActive = activeCategory === uid;
 
             return (
               <motion.div
-                key={cat.id || i}
+                key={uid}
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
               >
                 <motion.div
-                  onClick={() => setActiveCategory(isActive ? null : cat.id)}
+                  onClick={() => setActiveCategory(isActive ? null : uid)}
                   whileHover={{ y: -6 }}
                   className={`relative cursor-pointer rounded-2xl transition-all duration-400 overflow-hidden ${
                     isActive
@@ -108,7 +112,7 @@ export default function Categories({ data = [], lang = 'uz' }) {
                           {cat[`name_${lang}`] || cat.name_uz}
                         </h3>
                         <p className="text-xs text-gray-400 mt-0.5">
-                          {cat.subcategories?.length || 0} {lang === 'ru' ? 'услуг' : lang === 'en' ? 'services' : 'xizmat'}
+                          {cat.subcategories?.length || 0} {tr(catContent.serviceWord, lang)}
                         </p>
                       </div>
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${

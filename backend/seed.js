@@ -7,18 +7,10 @@ const insertAdmin = db.prepare('INSERT OR IGNORE INTO admins (username, password
 insertAdmin.run('admin', adminPassword);
 
 // Seed hero
+// Hero sarlavhasi ataylab bazaga yozilmaydi: frontend uni
+// src/lib/content.js dan oladi, chunki u yerda "taksi chaqirgandek" qismi
+// alohida rangda ajratiladi. Admin paneldan qiymat kiritilsa — o'sha ustun turadi.
 db.prepare('DELETE FROM hero').run();
-db.prepare(`INSERT INTO hero (title_uz, title_ru, title_en, subtitle_uz, subtitle_ru, subtitle_en, button_text_uz, button_text_ru, button_text_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-  'Barcha xizmatlar uchun ishonchli ustalarni toping',
-  'Найдите надежных мастеров для любых услуг',
-  'Find trusted masters for any service',
-  'UstaHub — minglab professional ustalar bir joyda. Qurilishdan go\'zallikkacha, barcha xizmatlarni oson buyurtma qiling.',
-  'UstaHub — тысячи профессиональных мастеров в одном месте. Закажите любые услуги от строительства до красоты.',
-  'UstaHub — thousands of professional masters in one place. Order any service from construction to beauty easily.',
-  'Usta topish',
-  'Найти мастера',
-  'Find a master'
-);
 
 // Seed stats
 db.prepare('DELETE FROM stats').run();
@@ -35,46 +27,46 @@ const insertCat = db.prepare('INSERT INTO categories (name_uz, name_ru, name_en,
 const insertSub = db.prepare('INSERT INTO subcategories (category_id, name_uz, name_ru, name_en) VALUES (?, ?, ?, ?)');
 
 const categories = [
-  { uz: 'Qurilish va ta\'mirlash', ru: 'Строительство и ремонт', en: 'Construction & Repair', icon: 'building', subs: [
-    { uz: 'Chilangarlik', ru: 'Слесарные работы', en: 'Locksmith' },
-    { uz: 'Elektr ishlari', ru: 'Электрика', en: 'Electrical work' },
-    { uz: 'Suvoq va bo\'yoq', ru: 'Штукатурка и покраска', en: 'Plastering & Painting' },
-    { uz: 'Santexnika', ru: 'Сантехника', en: 'Plumbing' },
+  { uz: 'Qurilish va ta\'mirlash', ru: 'Строительство и ремонт', en: 'Construction & repair', icon: 'building', subs: [
+    { uz: 'Santexnik', ru: 'Сантехник', en: 'Plumber' },
+    { uz: 'Elektrik', ru: 'Электрик', en: 'Electrician' },
+    { uz: 'Bo\'yoqchi', ru: 'Маляр', en: 'Painter' },
+    { uz: 'Plastik oyna', ru: 'Пластиковые окна', en: 'PVC windows' },
   ]},
-  { uz: 'Avto xizmatlar', ru: 'Авто услуги', en: 'Auto Services', icon: 'car', subs: [
-    { uz: 'Avtoelektrik', ru: 'Автоэлектрик', en: 'Auto Electrician' },
-    { uz: 'Dvigatel ta\'mirlash', ru: 'Ремонт двигателя', en: 'Engine Repair' },
-    { uz: 'Kuzov ishlari', ru: 'Кузовные работы', en: 'Body Work' },
+  { uz: 'Avto xizmatlar', ru: 'Авто услуги', en: 'Auto services', icon: 'car', subs: [
+    { uz: 'Avtoelektrik', ru: 'Автоэлектрик', en: 'Auto electrician' },
+    { uz: 'Shina xizmati', ru: 'Шиномонтаж', en: 'Tyre service' },
+    { uz: 'Yo\'lda yordam', ru: 'Помощь на дороге', en: 'Roadside assistance' },
   ]},
-  { uz: 'Texnikani ta\'mirlash', ru: 'Ремонт техники', en: 'Tech Repair', icon: 'wrench', subs: [
-    { uz: 'Konditsioner', ru: 'Кондиционеры', en: 'Air Conditioners' },
-    { uz: 'Kir yuvish mashinasi', ru: 'Стиральные машины', en: 'Washing Machines' },
-    { uz: 'Muzlatgich', ru: 'Холодильники', en: 'Refrigerators' },
+  { uz: 'Texnikani ta\'mirlash', ru: 'Ремонт техники', en: 'Appliance repair', icon: 'wrench', subs: [
+    { uz: 'Kir yuvish mashinasi', ru: 'Стиральная машина', en: 'Washing machine' },
+    { uz: 'Muzlatgich', ru: 'Холодильник', en: 'Refrigerator' },
+    { uz: 'Konditsioner', ru: 'Кондиционер', en: 'Air conditioner' },
   ]},
-  { uz: 'Maishiy xizmatlar', ru: 'Бытовые услуги', en: 'Household Services', icon: 'home', subs: [
-    { uz: 'Uy tozalash', ru: 'Уборка дома', en: 'House Cleaning' },
-    { uz: 'Mebel ta\'mirlash', ru: 'Ремонт мебели', en: 'Furniture Repair' },
-    { uz: 'Ko\'chirish xizmati', ru: 'Переезд', en: 'Moving Service' },
+  { uz: 'Maishiy xizmatlar', ru: 'Бытовые услуги', en: 'Household services', icon: 'home', subs: [
+    { uz: 'Tozalash', ru: 'Уборка', en: 'Cleaning' },
+    { uz: 'Ko\'chish', ru: 'Переезд', en: 'Moving' },
+    { uz: 'Soatlik usta', ru: 'Мастер на час', en: 'Handyman by the hour' },
   ]},
-  { uz: 'Ta\'lim va kurslar', ru: 'Образование и курсы', en: 'Education & Courses', icon: 'book', subs: [
-    { uz: 'Matematika', ru: 'Математика', en: 'Mathematics' },
-    { uz: 'Ingliz tili', ru: 'Английский язык', en: 'English Language' },
-    { uz: 'Dasturlash', ru: 'Программирование', en: 'Programming' },
+  { uz: 'Ta\'lim va kurslar', ru: 'Обучение и курсы', en: 'Education & courses', icon: 'book', subs: [
+    { uz: 'Repetitor', ru: 'Репетитор', en: 'Tutor' },
+    { uz: 'Til kurslari', ru: 'Языковые курсы', en: 'Language courses' },
+    { uz: 'Musiqa', ru: 'Музыка', en: 'Music' },
   ]},
-  { uz: 'Go\'zallik va salomatlik', ru: 'Красота и здоровье', en: 'Beauty & Health', icon: 'sparkles', subs: [
+  { uz: 'Go\'zallik va salomatlik', ru: 'Красота и здоровье', en: 'Beauty & health', icon: 'sparkles', subs: [
     { uz: 'Sartarosh', ru: 'Парикмахер', en: 'Barber' },
+    { uz: 'Manikyur', ru: 'Маникюр', en: 'Manicure' },
     { uz: 'Massaj', ru: 'Массаж', en: 'Massage' },
-    { uz: 'Qosh ustasi', ru: 'Мастер бровей', en: 'Brow Master' },
   ]},
-  { uz: 'Reklama va marketing', ru: 'Реклама и маркетинг', en: 'Advertising & Marketing', icon: 'megaphone', subs: [
-    { uz: 'Grafik dizayn', ru: 'Графический дизайн', en: 'Graphic Design' },
+  { uz: 'Reklama va marketing', ru: 'Реклама и маркетинг', en: 'Advertising & marketing', icon: 'megaphone', subs: [
+    { uz: 'Dizayner', ru: 'Дизайнер', en: 'Designer' },
     { uz: 'SMM', ru: 'SMM', en: 'SMM' },
-    { uz: 'Brending', ru: 'Брендинг', en: 'Branding' },
+    { uz: 'Videograf', ru: 'Видеограф', en: 'Videographer' },
   ]},
-  { uz: 'Yuristlar va moliya', ru: 'Юристы и финансы', en: 'Legal & Finance', icon: 'scale', subs: [
-    { uz: 'Yuridik maslahat', ru: 'Юридическая консультация', en: 'Legal Consultation' },
-    { uz: 'Buxgalteriya', ru: 'Бухгалтерия', en: 'Accounting' },
-    { uz: 'Soliq maslahat', ru: 'Налоговая консультация', en: 'Tax Consultation' },
+  { uz: 'Yuristlar va moliya', ru: 'Юристы и финансы', en: 'Legal & finance', icon: 'scale', subs: [
+    { uz: 'Yurist', ru: 'Юрист', en: 'Lawyer' },
+    { uz: 'Buxgalter', ru: 'Бухгалтер', en: 'Accountant' },
+    { uz: 'Soliq maslahati', ru: 'Налоговая консультация', en: 'Tax consulting' },
   ]},
 ];
 
@@ -88,87 +80,163 @@ categories.forEach((cat, i) => {
 // Seed how it works
 db.prepare('DELETE FROM how_it_works').run();
 const insertStep = db.prepare('INSERT INTO how_it_works (step_number, title_uz, title_ru, title_en, description_uz, description_ru, description_en, icon, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
-insertStep.run(1, 'Xizmatni tanlang', 'Выберите услугу', 'Choose a service', 'Sizga kerakli xizmat turini tanlang yoki qidiruvdan foydalaning', 'Выберите нужный тип услуги или воспользуйтесь поиском', 'Select the service type you need or use the search', 'search', 1);
-insertStep.run(2, 'Ustani toping', 'Найдите мастера', 'Find a master', 'Reytinglar va sharhlarni o\'qib, eng yaxshi ustani tanlang', 'Читайте рейтинги и отзывы, выбирайте лучшего мастера', 'Read ratings and reviews, choose the best master', 'user-check', 2);
-insertStep.run(3, 'Buyurtma bering', 'Оформите заказ', 'Place an order', 'Qulay vaqtni tanlang va buyurtmani tasdiqlang', 'Выберите удобное время и подтвердите заказ', 'Choose a convenient time and confirm your order', 'calendar', 3);
-insertStep.run(4, 'Natijadan rohatlaning', 'Наслаждайтесь результатом', 'Enjoy the result', 'Sifatli xizmatdan foydalaning va ustaga baho bering', 'Пользуйтесь качественным сервисом и оцените мастера', 'Enjoy quality service and rate the master', 'star', 4);
+insertStep.run(1, 'Arizani qoldiring', 'Оставьте заявку', 'Leave a request',
+  'Xizmat turini tanlang va vazifani qisqacha tasvirlab bering. Bir daqiqa vaqt oladi.',
+  'Выберите тип услуги и коротко опишите задачу. Занимает одну минуту.',
+  'Choose the service type and briefly describe the task. It takes one minute.', 'search', 1);
+insertStep.run(2, 'Ustalar javob beradi', 'Мастера откликаются', 'Masters respond',
+  'Yaqin atrofdagi tekshirilgan ustalar arizangizni ko\'radi va o\'z taklifini yozadi.',
+  'Проверенные мастера рядом видят вашу заявку и присылают своё предложение.',
+  'Verified masters nearby see your request and send you their offer.', 'user-check', 2);
+insertStep.run(3, 'Ustani tanlang', 'Выберите мастера', 'Choose a master',
+  'Reyting, ish fotolari va narxni solishtiring. Yakuniy tanlov — siznikida.',
+  'Сравните рейтинг, фото работ и цену. Финальный выбор — за вами.',
+  'Compare ratings, work photos and prices. The final choice is yours.', 'calendar', 3);
+insertStep.run(4, 'Ish va baho', 'Работа и оценка', 'Work and rating',
+  'Usta keladi va ishni bajaradi. To\'lovni bevosita qilasiz va sharh qoldirasiz.',
+  'Мастер приезжает и выполняет работу. Оплачиваете напрямую и оставляете отзыв.',
+  'The master arrives and does the work. You pay directly and leave a review.', 'star', 4);
 
 // Seed features
 db.prepare('DELETE FROM features').run();
 const insertFeature = db.prepare('INSERT INTO features (title_uz, title_ru, title_en, description_uz, description_ru, description_en, icon, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-insertFeature.run('Tekshirilgan ustalar', 'Проверенные мастера', 'Verified masters', 'Barcha ustalar tekshiruvdan o\'tgan va sertifikatlangan', 'Все мастера прошли проверку и сертифицированы', 'All masters are verified and certified', 'shield-check', 1);
-insertFeature.run('Kafolatli xizmat', 'Гарантия качества', 'Quality guarantee', 'Har bir xizmatga sifat kafolati beriladi', 'На каждую услугу предоставляется гарантия качества', 'Quality guarantee provided for every service', 'badge-check', 2);
-insertFeature.run('Qulay to\'lov', 'Удобная оплата', 'Convenient payment', 'Naqd va kartadan onlayn to\'lov imkoniyati', 'Оплата наличными и онлайн с карты', 'Cash and online card payment options', 'credit-card', 3);
-insertFeature.run('24/7 Qo\'llab-quvvatlash', 'Поддержка 24/7', '24/7 Support', 'Har qanday savolingizga tezkor javob oling', 'Быстрые ответы на любые вопросы', 'Get quick answers to any questions', 'headphones', 4);
-insertFeature.run('Shaffof narxlar', 'Прозрачные цены', 'Transparent pricing', 'Narxlarni oldindan bilib, taqqoslash imkoniyati', 'Возможность узнать и сравнить цены заранее', 'Know and compare prices in advance', 'tag', 5);
-insertFeature.run('Tezkor xizmat', 'Быстрый сервис', 'Fast service', 'Ustalar bir necha daqiqada javob beradi', 'Мастера отвечают в течение нескольких минут', 'Masters respond within minutes', 'zap', 6);
+insertFeature.run('myID orqali tasdiqlangan', 'Подтверждение через myID', 'Verified through myID',
+  'Har bir ustaning shaxsi davlat myID tizimi orqali tekshiriladi. Siz uyingizga kim kelayotganini aniq bilasiz.',
+  'Личность каждого мастера проверяется через государственную систему myID. Вы точно знаете, кто приходит к вам домой.',
+  'Every master\'s identity is checked through the state myID system. You know exactly who is coming to your home.', 'myid', 1);
+insertFeature.run('Mijoz uchun bepul', 'Бесплатно для клиента', 'Free for the client',
+  'Platforma mijozdan komissiya olmaydi. Arizalar uchun usta to\'laydi — demak narxni sun\'iy oshirishga sabab yo\'q.',
+  'Платформа не берёт комиссию с клиента. За заявки платит мастер — значит нет причины искусственно завышать цену.',
+  'The platform takes no commission from the client. Masters pay for requests — so there is no reason to inflate the price.', 'free', 2);
+insertFeature.run('Tezkor — 60 soniya', 'Tezkor — 60 секунд', 'Tezkor — 60 seconds',
+  'Shoshilinch chaqiruv bir vaqtning o\'zida 3–5 ta eng yaqin ustaga yuboriladi. Kim birinchi qabul qilsa — o\'sha keladi.',
+  'Срочный вызов уходит одновременно 3–5 ближайшим мастерам. Кто первый принял — тот и приезжает.',
+  'An urgent call goes to 3–5 nearest masters at once. Whoever accepts first is the one who comes.', 'zap', 3);
+insertFeature.run('5 xil ariza turi', '5 типов заявок', '5 request types',
+  'Mayda ish, tezkor chaqiruv, katta loyiha, masofaviy maslahat va o\'z ustangizni qayta chaqirish.',
+  'Мелкая работа, срочный вызов, крупный проект, дистанционная консультация и повторный вызов своего мастера.',
+  'Small job, urgent call, large project, remote consultation and calling your own master again.', 'requests', 4);
+insertFeature.run('Faqat haqiqiy sharhlar', 'Только реальные отзывы', 'Only real reviews',
+  'Baho qoldirish faqat bajarilgan buyurtmadan keyin mumkin. Sotib olinadigan reyting yo\'q.',
+  'Оставить оценку можно только после выполненного заказа. Рейтинг нельзя купить.',
+  'A rating can only be left after a completed order. Ratings cannot be bought.', 'star', 5);
+insertFeature.run('Nizolarni hal qilish', 'Разбор спорных ситуаций', 'Dispute resolution',
+  'Usta chiqmadimi yoki ish sifatsizmi — qo\'llab-quvvatlash xizmati aralashadi va masalani hal qiladi.',
+  'Мастер не вышел на связь или работа сделана плохо — подключается служба поддержки и решает вопрос.',
+  'If the master went silent or the work is poor — support steps in and resolves the issue.', 'support', 6);
 
 // Seed testimonials
 db.prepare('DELETE FROM testimonials').run();
 const insertTest = db.prepare('INSERT INTO testimonials (client_name, master_name, rating, review_count, comment_uz, comment_ru, comment_en, price) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-insertTest.run('Sevara', 'Arsen Papikyan', 5, 61, 'Usta juda yaxshi. Tez keldi, ishni sifatli qildi. Tavsiya qilaman!', 'Мастер отличный. Приехал быстро, работу выполнил качественно. Рекомендую!', 'Excellent master. Arrived quickly, did quality work. Recommended!', '150,000 so\'m');
-insertTest.run('Ilhom', 'Xasan Ildar', 5, 15, 'Dush kabinasini ta\'mirlab berdi. Onlayn to\'lov juda qulay ekan.', 'Отремонтировал душевую кабину. Онлайн оплата очень удобная.', 'Fixed the shower cabin. Online payment is very convenient.', '200,000 so\'m');
-insertTest.run('Ezoza', 'Abibulaev Aider', 5, 12, 'Elektr ishlarini yaxshi bajardi. Hammasi ishlayapti.', 'Хорошо выполнил электромонтажные работы. Всё работает.', 'Did good electrical work. Everything is working.', '170,000 so\'m');
-insertTest.run('Roman', 'Boltaev G\'ayrat', 5, 73, 'Konditsionerni o\'rnatdi va zaryadladi. Natijadan to\'liq mamnunman.', 'Установил и заправил кондиционер. Полностью доволен результатом.', 'Installed and recharged AC. Completely satisfied with the result.', '200,000 so\'m');
-insertTest.run('Shohruh', 'Sunnatillaev G\'iyosidin', 5, 173, 'Santexnik muammoni topdi va tuzatdi. Professional usta.', 'Сантехник нашёл и устранил проблему. Профессиональный мастер.', 'Plumber found and fixed the problem. Professional master.', '180,000 so\'m');
-insertTest.run('Nelya', 'Usmanov Nurillo', 4, 8, 'Tez keldi, ehtiyot qismlarni o\'zi olib keldi. Yaxshi xizmat.', 'Приехал быстро, запчасти привёз сам. Хороший сервис.', 'Arrived quickly, brought spare parts himself. Good service.', '150,000 so\'m');
+// Usta ismlari ataylab qisqartirilgan (shaxsiy ma'lumotni oshkor qilmaslik uchun),
+// sharh soni ko'rsatilmaydi — 0 bo'lsa frontend uni chizmaydi.
+insertTest.run('Sevara', 'Arsen P. · Santexnika', 5, 0,
+  'Usta juda yaxshi. Tez keldi, ishni sifatli qildi. Tavsiya qilaman!',
+  'Мастер очень хороший. Приехал быстро, работу сделал качественно. Рекомендую!',
+  'A really good master. Came quickly and did quality work. Recommended!', '150 000 so\'m');
+insertTest.run('Ilhom', 'Xasan I. · Santexnika', 5, 0,
+  'Dush kabinasini ta\'mirlab berdi. Narx oldindan kelishildi, qo\'shimcha to\'lov bo\'lmadi.',
+  'Отремонтировал душевую кабину. Цену согласовали заранее, доплат не было.',
+  'He repaired the shower cabin. The price was agreed in advance, with no extra charges.', '200 000 so\'m');
+insertTest.run('Ezoza', 'Aider A. · Elektrika', 5, 0,
+  'Kechqurun svet o\'chdi, Tezkor orqali chaqirdim — bir soatga qolmay usta keldi.',
+  'Вечером пропал свет, вызвала через Tezkor — мастер приехал меньше чем за час.',
+  'The power went out in the evening; I used Tezkor — the master arrived in under an hour.', '170 000 so\'m');
 
 // Seed FAQ
 db.prepare('DELETE FROM faq').run();
 const insertFaq = db.prepare('INSERT INTO faq (question_uz, question_ru, question_en, answer_uz, answer_ru, answer_en, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)');
 insertFaq.run(
-  'UstaHub qanday ishlaydi?',
-  'Как работает UstaHub?',
-  'How does UstaHub work?',
-  'UstaHub — bu mijozlar va professional ustalarni bog\'lovchi platforma. Siz kerakli xizmatni tanlaysiz, ustalarning reytingi va sharhlarini ko\'rib, eng mosini tanlaysiz va buyurtma berasiz.',
-  'UstaHub — это платформа, связывающая клиентов с профессиональными мастерами. Вы выбираете нужную услугу, просматриваете рейтинги и отзывы мастеров и делаете заказ.',
-  'UstaHub is a platform connecting clients with professional masters. You choose the service you need, view master ratings and reviews, and place an order.',
+  'Mijoz uchun bu qancha turadi?',
+  'Сколько это стоит для клиента?',
+  'How much does it cost for the client?',
+  'Platformadan foydalanish mijoz uchun mutlaqo bepul. Siz faqat ustaning ishi uchun to\'laysiz — narx ish boshlanishidan oldin kelishiladi. Platforma arizalar uchun ustadan haq oladi.',
+  'Пользование платформой для клиента полностью бесплатно. Вы платите только за работу мастера — цена согласуется до начала работ. Платформа берёт плату с мастера за заявки.',
+  'Using the platform is completely free for the client. You only pay for the master\'s work — the price is agreed before work begins. The platform charges masters for requests.',
   1
+);
+insertFaq.run(
+  'Ustalar qanday tekshiriladi?',
+  'Как проверяются мастера?',
+  'How are masters verified?',
+  'Har bir usta ro\'yxatdan o\'tishda myID — davlat identifikatsiya tizimi orqali shaxsini tasdiqlaydi. Bundan tashqari profil, ish fotolari va mijozlar sharhlari mavjud.',
+  'Каждый мастер при регистрации подтверждает личность через myID — государственную систему идентификации. Дополнительно есть профиль, фото работ и отзывы клиентов.',
+  'During registration every master confirms their identity through myID — the state identification system. In addition there is a profile, work photos and client reviews.',
+  2
+);
+insertFaq.run(
+  'Tezkor arizaga qancha vaqtda javob keladi?',
+  'Как быстро отвечают на срочную заявку?',
+  'How quickly is an urgent request answered?',
+  'Shoshilinch ariza bir vaqtning o\'zida 3–5 ta eng yaqin ustaga yuboriladi, qabul qilish oynasi — 60 soniya. Agar hech kim qabul qilmasa, tizim keyingi ustalar guruhiga yuboradi.',
+  'Срочная заявка уходит одновременно 3–5 ближайшим мастерам, окно принятия — 60 секунд. Если никто не принял, система отправляет её следующей группе мастеров.',
+  'An urgent request goes to the 3–5 nearest masters at once; the acceptance window is 60 seconds. If nobody accepts, the system passes it to the next group of masters.',
+  3
+);
+insertFaq.run(
+  'Agar usta kelmasa nima bo\'ladi?',
+  'Что если мастер не приехал?',
+  'What if the master doesn\'t show up?',
+  'Ilovadan qo\'llab-quvvatlash xizmatiga murojaat qiling. Ariza tarixi va yozishmalar tizimda saqlanadi — biz vaziyatni ko\'rib chiqamiz va boshqa ustani topishga yordam beramiz.',
+  'Обратитесь в поддержку прямо из приложения. История заявки и переписка сохраняются в системе — мы разберём ситуацию и поможем найти другого мастера.',
+  'Contact support directly from the app. The request history and chat are stored in the system — we will review the situation and help you find another master.',
+  4
+);
+insertFaq.run(
+  'Ish sifatsiz bajarilsa-chi?',
+  'А если работа сделана плохо?',
+  'What if the work is done poorly?',
+  'Nizo ochish mumkin. Qo\'llab-quvvatlash xizmati ariza tafsilotlari, yozishmalar va fotolarni ko\'rib chiqadi. Ustaning reytingi va platformadagi maqomi ham hisobga olinadi.',
+  'Можно открыть спор. Служба поддержки изучит детали заявки, переписку и фотографии. Учитывается также рейтинг мастера и его статус на платформе.',
+  'You can open a dispute. Support will review the request details, the chat and the photos. The master\'s rating and status on the platform are also taken into account.',
+  5
+);
+// ⚠️ TASDIQLASH KERAK — TZ dagi O6-savol (to'lov sxemasi). Matn neytral yozilgan.
+insertFaq.run(
+  'To\'lov qanday amalga oshiriladi?',
+  'Как происходит оплата?',
+  'How does payment work?',
+  'To\'lovni ustaning o\'ziga bevosita amalga oshirasiz. Summa ish boshlanishidan oldin kelishiladi va ilovada qayd etiladi — shuning uchun keyin qo\'shimcha to\'lov paydo bo\'lmaydi.',
+  'Оплату вы производите напрямую мастеру. Сумма согласуется до начала работ и фиксируется в приложении — поэтому доплат по факту не возникает.',
+  'You pay the master directly. The amount is agreed before work starts and recorded in the app — so no surprise charges appear afterwards.',
+  6
+);
+// ⚠️ TASDIQLASH KERAK — TZ dagi O5-savol (qamrov). Matn neytral yozilgan.
+insertFaq.run(
+  'Qaysi shaharlarda ishlaydi?',
+  'В каких городах работает?',
+  'Which cities do you operate in?',
+  'Hozircha Toshkent shahri va uning atrofida ishlaymiz. Ustalar tarmog\'i kengaygani sari yangi shaharlar qo\'shiladi — yangiliklarni ilovada va Telegram kanalimizda e\'lon qilamiz.',
+  'Сейчас мы работаем в Ташкенте и пригородах. По мере роста сети мастеров будут добавляться новые города — анонсы публикуем в приложении и нашем Telegram-канале.',
+  'Right now we operate in Tashkent and the surrounding area. New cities will be added as the network of masters grows — announcements appear in the app and our Telegram channel.',
+  7
+);
+insertFaq.run(
+  'O\'sha ustani qayta chaqirsam bo\'ladimi?',
+  'Можно вызвать того же мастера повторно?',
+  'Can I call the same master again?',
+  'Ha. «Qayta chaqirish» ariza turi aynan shu uchun. Ustani saqlab qo\'ying va keyingi safar to\'g\'ridan-to\'g\'ri unga murojaat qiling — qayta tanlash va tushuntirish shart emas.',
+  'Да. Для этого есть отдельный тип заявки «Повторный вызов». Сохраните мастера и в следующий раз обращайтесь напрямую — не нужно заново выбирать и объяснять.',
+  'Yes. That is exactly what the "Repeat call" request type is for. Save the master and next time reach out directly — no need to choose and explain again.',
+  8
 );
 insertFaq.run(
   'Ro\'yxatdan o\'tish bepulmi?',
   'Регистрация бесплатная?',
   'Is registration free?',
-  'Ha, mijozlar uchun ro\'yxatdan o\'tish va ilovadan foydalanish to\'liq bepul. Ustalar uchun maxsus tarif rejalari mavjud.',
-  'Да, регистрация и использование приложения полностью бесплатны для клиентов. Для мастеров предусмотрены специальные тарифные планы.',
-  'Yes, registration and app usage is completely free for clients. Special pricing plans are available for masters.',
-  2
-);
-insertFaq.run(
-  'To\'lov qanday amalga oshiriladi?',
-  'Как происходит оплата?',
-  'How is payment processed?',
-  'To\'lovni naqd yoki UzCard/Humo kartalari orqali onlayn amalga oshirishingiz mumkin. Barcha tranzaksiyalar xavfsiz va himoyalangan.',
-  'Оплату можно произвести наличными или онлайн через карты UzCard/Humo. Все транзакции безопасны и защищены.',
-  'You can pay in cash or online via UzCard/Humo cards. All transactions are safe and secure.',
-  3
-);
-insertFaq.run(
-  'Agar xizmat sifati yomon bo\'lsa nima qilaman?',
-  'Что делать, если качество услуги плохое?',
-  'What if the service quality is poor?',
-  'Biz har bir xizmatga sifat kafolati beramiz. Agar muammo bo\'lsa, qo\'llab-quvvatlash xizmatiga murojaat qiling va biz muammoni hal qilamiz.',
-  'Мы предоставляем гарантию качества на каждую услугу. Если возникнет проблема, обратитесь в службу поддержки, и мы решим вопрос.',
-  'We provide a quality guarantee for every service. If there\'s an issue, contact support and we\'ll resolve it.',
-  4
-);
-insertFaq.run(
-  'Qaysi shaharlarda xizmat ko\'rsatiladi?',
-  'В каких городах работает сервис?',
-  'In which cities is the service available?',
-  'UstaHub hozirda Toshkent, Samarqand, Buxoro, Namangan, Andijon, Farg\'ona va boshqa yirik shaharlarda ishlaydi. Biz doimo kengaymoqdamiz!',
-  'UstaHub работает в Ташкенте, Самарканде, Бухаре, Намангане, Андижане, Фергане и других крупных городах. Мы постоянно расширяемся!',
-  'UstaHub currently operates in Tashkent, Samarkand, Bukhara, Namangan, Andijan, Fergana and other major cities. We\'re constantly expanding!',
-  5
+  'Ha, mijoz uchun ro\'yxatdan o\'tish va arizalar qoldirish bepul. Obuna to\'lovi yoki yashirin komissiyalar yo\'q.',
+  'Да, для клиента регистрация и подача заявок бесплатны. Нет подписки и скрытых комиссий.',
+  'Yes, registration and submitting requests are free for clients. There is no subscription and no hidden fees.',
+  9
 );
 insertFaq.run(
   'Usta bo\'lib qanday ro\'yxatdan o\'taman?',
   'Как зарегистрироваться мастером?',
   'How do I register as a master?',
-  'UstaHub ilovasini yuklab oling, \"Usta sifatida ro\'yxatdan o\'tish\" tugmasini bosing va kerakli ma\'lumotlarni to\'ldiring. Tekshiruvdan so\'ng siz buyurtmalarni qabul qilishingiz mumkin.',
-  'Скачайте приложение UstaHub, нажмите \"Зарегистрироваться как мастер\" и заполните необходимые данные. После проверки вы сможете принимать заказы.',
-  'Download the UstaHub app, tap "Register as a master" and fill in the required details. After verification, you can start accepting orders.',
-  6
+  'UstaHub Pro ilovasini yuklab oling, myID orqali shaxsingizni tasdiqlang va profilni to\'ldiring. Batafsil — ustalar uchun sahifada.',
+  'Скачайте приложение UstaHub Pro, подтвердите личность через myID и заполните профиль. Подробнее — на странице для мастеров.',
+  'Download the UstaHub Pro app, confirm your identity through myID and fill in your profile. More details on the page for masters.',
+  10
 );
 
 // Seed settings

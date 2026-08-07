@@ -3,17 +3,18 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Plus, Minus, HelpCircle, MessageCircleQuestion } from 'lucide-react';
+import { faq as faqContent, t as tr } from '@/lib/content';
 
 export default function FAQ({ data = [], lang = 'uz' }) {
   const [openIndex, setOpenIndex] = useState(null);
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
-  const titles = {
-    uz: { title: "Ko'p beriladigan savollar", subtitle: "Eng ko'p so'raladigan savollarga javoblar", badge: 'FAQ' },
-    ru: { title: 'Часто задаваемые вопросы', subtitle: 'Ответы на самые популярные вопросы', badge: 'FAQ' },
-    en: { title: 'Frequently asked questions', subtitle: 'Answers to the most popular questions', badge: 'FAQ' },
+  const items = data?.length ? data : faqContent.fallback;
+  const t = {
+    badge: tr(faqContent.badge, lang),
+    title: tr(faqContent.title, lang),
+    subtitle: tr(faqContent.subtitle, lang),
   };
-  const t = titles[lang] || titles.uz;
 
   return (
     <section id="faq" ref={ref} className="relative py-24 overflow-hidden">
@@ -53,12 +54,12 @@ export default function FAQ({ data = [], lang = 'uz' }) {
             {t.badge}
           </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5">{t.title}</h2>
-          <p className="text-lg text-gray-400 max-w-xl mx-auto">{t.subtitle}</p>
+          {t.subtitle && <p className="text-lg text-gray-400 max-w-xl mx-auto">{t.subtitle}</p>}
         </motion.div>
 
         {/* FAQ Items */}
         <div className="space-y-4">
-          {data.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = openIndex === i;
 
             return (
@@ -142,16 +143,18 @@ export default function FAQ({ data = [], lang = 'uz' }) {
           className="text-center mt-12"
         >
           <p className="text-gray-500 text-sm mb-4">
-            {lang === 'ru' ? 'Не нашли ответ на свой вопрос?' : lang === 'en' ? "Didn't find the answer?" : 'Savolingizga javob topmadingizmi?'}
+            {tr(faqContent.ctaText, lang)}
           </p>
           <motion.a
-            href="#contact"
+            href="https://t.me/Ustahubadmin"
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white text-sm font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/35 transition-all"
           >
             <HelpCircle size={18} />
-            {lang === 'ru' ? 'Связаться с нами' : lang === 'en' ? 'Contact us' : 'Biz bilan bog\'lanish'}
+            {tr(faqContent.ctaBtn, lang)}
           </motion.a>
         </motion.div>
       </div>

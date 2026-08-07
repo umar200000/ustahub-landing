@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Globe, Phone, HardHat } from 'lucide-react';
+import { header, t } from '@/lib/content';
 
 const languages = [
   { code: 'uz', label: "O'zbekcha" },
@@ -20,14 +21,7 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = {
-    uz: ['Xizmatlar', 'Qanday ishlaydi', 'Afzalliklar', 'Sharhlar', 'FAQ'],
-    ru: ['Услуги', 'Как работает', 'Преимущества', 'Отзывы', 'FAQ'],
-    en: ['Services', 'How it works', 'Features', 'Reviews', 'FAQ'],
-  };
-
-  const navLinks = ['categories', 'how-it-works', 'features', 'testimonials', 'faq'];
-  const items = navItems[lang] || navItems.uz;
+  const items = header.nav;
 
   return (
     <>
@@ -60,13 +54,13 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
               {items.map((item, i) => (
                 <motion.a
                   key={i}
-                  href={`#${navLinks[i]}`}
+                  href={item.href}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary-50 hover:text-primary-600 ${
                     scrolled ? 'text-gray-600' : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                   whileHover={{ y: -1 }}
                 >
-                  {item}
+                  {t(item, lang)}
                 </motion.a>
               ))}
             </nav>
@@ -91,7 +85,7 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
                 }`}
               >
                 <HardHat size={16} />
-                {lang === 'ru' ? 'Стать мастером' : lang === 'en' ? 'Become a master' : "Usta bo'lish"}
+                {t(header.becomeMaster, lang)}
               </motion.a>
 
               {/* Language Switcher */}
@@ -137,7 +131,7 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
                 whileTap={{ scale: 0.97 }}
                 className="px-5 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white text-sm font-semibold rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/40 transition-all"
               >
-                {lang === 'ru' ? 'Скачать' : lang === 'en' ? 'Download' : 'Yuklab olish'}
+                {t(header.download, lang)}
               </motion.a>
             </div>
 
@@ -153,7 +147,7 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
                 }`}
               >
                 <HardHat size={15} />
-                {lang === 'ru' ? 'Мастер' : lang === 'en' ? 'Master' : "Usta bo'lish"}
+                {t(header.becomeMasterShort, lang)}
               </a>
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -180,14 +174,14 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
               {items.map((item, i) => (
                 <motion.a
                   key={i}
-                  href={`#${navLinks[i]}`}
+                  href={item.href}
                   onClick={() => setMobileOpen(false)}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                   className="block px-4 py-3.5 text-lg font-medium text-gray-700 rounded-xl hover:bg-primary-50 hover:text-primary-600 transition-all"
                 >
-                  {item}
+                  {t(item, lang)}
                 </motion.a>
               ))}
               <a
@@ -196,7 +190,7 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
                 className="flex items-center gap-2 px-4 py-3.5 text-lg font-semibold text-primary-600 border border-primary-200 rounded-xl hover:bg-primary-50 transition-all"
               >
                 <HardHat size={20} />
-                {lang === 'ru' ? 'Стать мастером' : lang === 'en' ? 'Become a master' : "Usta bo'lish"}
+                {t(header.becomeMaster, lang)}
               </a>
               <div className="pt-6 space-y-3">
                 <div className="flex gap-2">
@@ -217,7 +211,7 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
                   onClick={() => setMobileOpen(false)}
                   className="block w-full text-center px-5 py-3.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-xl"
                 >
-                  {lang === 'ru' ? 'Скачать приложение' : lang === 'en' ? 'Download App' : 'Ilovani yuklab olish'}
+                  {t(header.downloadApp, lang)}
                 </a>
               </div>
             </div>

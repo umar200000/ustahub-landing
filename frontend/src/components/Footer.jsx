@@ -2,77 +2,12 @@
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, ArrowUp, Send } from 'lucide-react';
 import Link from 'next/link';
+import { footer as footerContent, t as tr } from '@/lib/content';
 
 export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  const footerLinks = {
-    uz: {
-      company: { title: 'Kompaniya', items: [
-        { label: 'Biz haqimizda', href: '#' },
-        { label: 'Qanday ishlaydi', href: '#how-it-works' },
-        { label: 'Blog', href: '#' },
-        { label: 'Bog\'lanish', href: '#' },
-      ]},
-      services: { title: 'Xizmatlar', items: [
-        { label: 'Qurilish', href: '#categories' },
-        { label: 'Avto xizmatlar', href: '#categories' },
-        { label: 'Texnika', href: '#categories' },
-        { label: 'Go\'zallik', href: '#categories' },
-      ]},
-      support: { title: 'Yordam', items: [
-        { label: 'FAQ', href: '#faq' },
-        { label: 'Qoidalar', href: '#' },
-        { label: 'Maxfiylik', href: '/privacy-policy' },
-        { label: 'Hisobni o\'chirish', href: '/delete-account' },
-        { label: 'Aloqa', href: '#' },
-      ]},
-    },
-    ru: {
-      company: { title: 'Компания', items: [
-        { label: 'О нас', href: '#' },
-        { label: 'Как работает', href: '#how-it-works' },
-        { label: 'Блог', href: '#' },
-        { label: 'Связаться', href: '#' },
-      ]},
-      services: { title: 'Услуги', items: [
-        { label: 'Строительство', href: '#categories' },
-        { label: 'Авто услуги', href: '#categories' },
-        { label: 'Техника', href: '#categories' },
-        { label: 'Красота', href: '#categories' },
-      ]},
-      support: { title: 'Помощь', items: [
-        { label: 'FAQ', href: '#faq' },
-        { label: 'Правила', href: '#' },
-        { label: 'Конфиденциальность', href: '/privacy-policy' },
-        { label: 'Удалить аккаунт', href: '/delete-account' },
-        { label: 'Контакты', href: '#' },
-      ]},
-    },
-    en: {
-      company: { title: 'Company', items: [
-        { label: 'About us', href: '#' },
-        { label: 'How it works', href: '#how-it-works' },
-        { label: 'Blog', href: '#' },
-        { label: 'Contact', href: '#' },
-      ]},
-      services: { title: 'Services', items: [
-        { label: 'Construction', href: '#categories' },
-        { label: 'Auto services', href: '#categories' },
-        { label: 'Tech', href: '#categories' },
-        { label: 'Beauty', href: '#categories' },
-      ]},
-      support: { title: 'Support', items: [
-        { label: 'FAQ', href: '#faq' },
-        { label: 'Terms', href: '#' },
-        { label: 'Privacy', href: '/privacy-policy' },
-        { label: 'Delete account', href: '/delete-account' },
-        { label: 'Contact', href: '#' },
-      ]},
-    },
-  };
-
-  const links = footerLinks[lang] || footerLinks.uz;
+  const links = footerContent.columns[lang] || footerContent.columns.uz;
 
   return (
     <footer className="relative bg-gray-900 text-white overflow-hidden">
@@ -88,14 +23,10 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
               <h3 className="text-2xl sm:text-3xl font-bold mb-3">
-                {lang === 'ru' ? 'Готовы начать?' : lang === 'en' ? 'Ready to start?' : 'Boshlashga tayyormisiz?'}
+                {tr(footerContent.ctaTitle, lang)}
               </h3>
               <p className="text-gray-400">
-                {lang === 'ru'
-                  ? 'Присоединяйтесь к тысячам довольных клиентов'
-                  : lang === 'en'
-                    ? 'Join thousands of satisfied customers'
-                    : 'Minglab mamnun mijozlarga qo\'shiling'}
+                {tr(footerContent.ctaText, lang)}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -105,7 +36,7 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
                 whileTap={{ scale: 0.97 }}
                 className="px-8 py-3.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/30"
               >
-                {lang === 'ru' ? 'Скачать приложение' : lang === 'en' ? 'Download app' : 'Ilovani yuklab olish'}
+                {tr(footerContent.ctaBtn, lang)}
               </motion.a>
               <motion.a
                 href={settings.telegram || '#'}
@@ -131,11 +62,7 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
               <span className="text-xl font-bold">Usta<span className="text-primary-400">Hub</span></span>
             </div>
             <p className="text-gray-400 text-sm mb-6 max-w-sm">
-              {lang === 'ru'
-                ? 'Платформа для поиска надёжных мастеров. Все услуги в одном месте.'
-                : lang === 'en'
-                  ? 'Platform for finding reliable masters. All services in one place.'
-                  : 'Ishonchli ustalarni topish uchun platforma. Barcha xizmatlar bir joyda.'}
+              {tr(footerContent.about, lang)}
             </p>
 
             {/* Contact info */}
@@ -160,7 +87,7 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
           </div>
 
           {/* Link columns */}
-          {Object.values(links).map((col, i) => (
+          {links.map((col, i) => (
             <div key={i}>
               <h4 className="text-sm font-semibold text-white mb-4">{col.title}</h4>
               <ul className="space-y-3">
@@ -178,9 +105,10 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
 
         {/* Bottom bar */}
         <div className="py-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-500">
-            &copy; {new Date().getFullYear()} UstaHub. {lang === 'ru' ? 'Все права защищены.' : lang === 'en' ? 'All rights reserved.' : 'Barcha huquqlar himoyalangan.'}
-          </p>
+          <div className="text-xs text-gray-500 text-center sm:text-left">
+            <p>&copy; {new Date().getFullYear()} UstaHub. {tr(footerContent.rights, lang)}</p>
+            <p className="text-gray-600 mt-1">{tr(footerContent.legal, lang)}</p>
+          </div>
 
           {/* Social links */}
           <div className="flex items-center gap-3">
