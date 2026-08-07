@@ -503,20 +503,18 @@ export const faq = {
       answer_uz: "Nizo ochish mumkin. Qo'llab-quvvatlash xizmati ariza tafsilotlari, yozishmalar va fotolarni ko'rib chiqadi. Ustaning reytingi va platformadagi maqomi ham hisobga olinadi.",
       answer_ru: 'Можно открыть спор. Служба поддержки изучит детали заявки, переписку и фотографии. Учитывается также рейтинг мастера и его статус на платформе.',
       answer_en: 'You can open a dispute. Support will review the request details, the chat and the photos. The master\'s rating and status on the platform are also taken into account.' },
-    // ⚠️ TASDIQLASH KERAK — TZ dagi O6-savol. Matn neytral yozilgan.
     { question_uz: "To'lov qanday amalga oshiriladi?",
       question_ru: 'Как происходит оплата?',
       question_en: 'How does payment work?',
-      answer_uz: "To'lovni ustaning o'ziga bevosita amalga oshirasiz. Summa ish boshlanishidan oldin kelishiladi va ilovada qayd etiladi — shuning uchun keyin qo'shimcha to'lov paydo bo'lmaydi.",
-      answer_ru: 'Оплату вы производите напрямую мастеру. Сумма согласуется до начала работ и фиксируется в приложении — поэтому доплат по факту не возникает.',
-      answer_en: 'You pay the master directly. The amount is agreed before work starts and recorded in the app — so no surprise charges appear afterwards.' },
-    // ⚠️ TASDIQLASH KERAK — TZ dagi O5-savol (qamrov). Matn neytral yozilgan.
-    { question_uz: 'Qaysi shaharlarda ishlaydi?',
-      question_ru: 'В каких городах работает?',
-      question_en: 'Which cities do you operate in?',
-      answer_uz: "Hozircha Toshkent shahri va uning atrofida ishlaymiz. Ustalar tarmog'i kengaygani sari yangi shaharlar qo'shiladi — yangiliklarni ilovada va Telegram kanalimizda e'lon qilamiz.",
-      answer_ru: 'Сейчас мы работаем в Ташкенте и пригородах. По мере роста сети мастеров будут добавляться новые города — анонсы публикуем в приложении и нашем Telegram-канале.',
-      answer_en: 'Right now we operate in Tashkent and the surrounding area. New cities will be added as the network of masters grows — announcements appear in the app and our Telegram channel.' },
+      answer_uz: "To'lovni naqd pul yoki bank kartasi orqali amalga oshirishingiz mumkin. Summa ish boshlanishidan oldin kelishiladi va ilovada qayd etiladi — shuning uchun keyin qo'shimcha to'lov paydo bo'lmaydi.",
+      answer_ru: 'Оплатить можно наличными или банковской картой. Сумма согласуется до начала работ и фиксируется в приложении — поэтому доплат по факту не возникает.',
+      answer_en: 'You can pay in cash or by bank card. The amount is agreed before work starts and recorded in the app — so no surprise charges appear afterwards.' },
+    { question_uz: 'Qaysi hududlarda ishlaydi?',
+      question_ru: 'В каких регионах работает?',
+      question_en: 'Which regions do you operate in?',
+      answer_uz: "UstaHub O'zbekiston bo'ylab — barcha viloyatlarda ishlaydi. Qaysi shaharda bo'lmang, ilovada yoningizdagi ustalarni topasiz.",
+      answer_ru: 'UstaHub работает по всему Узбекистану — во всех областях. В каком бы городе вы ни находились, в приложении найдёте мастеров рядом с вами.',
+      answer_en: 'UstaHub operates across Uzbekistan — in every region. Whichever city you are in, the app will show you masters nearby.' },
     { question_uz: "O'sha ustani qayta chaqirsam bo'ladimi?",
       question_ru: 'Можно вызвать того же мастера повторно?',
       question_en: 'Can I call the same master again?',
@@ -618,11 +616,11 @@ export const footer = {
     ],
   },
   rights: { uz: 'Barcha huquqlar himoyalangan.', ru: 'Все права защищены.', en: 'All rights reserved.' },
-  // ⚠️ TO'LDIRISH KERAK — yuridik shaxs rekvizitlari
+  // Yuridik shaxs rekvizitlari — davlat ro'yxatidan o'tkazish guvohnomasi (30.07.2025)
   legal: {
-    uz: '«UstaHub» MChJ · STIR: —',
-    ru: 'ООО «UstaHub» · ИНН: —',
-    en: 'UstaHub LLC · TIN: —',
+    uz: '«ORBISNOVA» MChJ · STIR: 312 317 490 · Buxoro viloyati, Buxoro shahri, Jalol Ikromiy MFY, Chitbofon ko\'chasi, 2-uy',
+    ru: 'ООО «ORBISNOVA» · ИНН: 312 317 490 · Бухарская обл., г. Бухара, МФЙ Жалол Икромий, ул. Читбофон, 2',
+    en: 'ORBISNOVA LLC · TIN: 312 317 490 · Bukhara region, Bukhara, Jalol Ikromiy MFY, Chitbofon street 2',
   },
 };
 

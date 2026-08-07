@@ -191,24 +191,22 @@ insertFaq.run(
   'You can open a dispute. Support will review the request details, the chat and the photos. The master\'s rating and status on the platform are also taken into account.',
   5
 );
-// ⚠️ TASDIQLASH KERAK — TZ dagi O6-savol (to'lov sxemasi). Matn neytral yozilgan.
 insertFaq.run(
   'To\'lov qanday amalga oshiriladi?',
   'Как происходит оплата?',
   'How does payment work?',
-  'To\'lovni ustaning o\'ziga bevosita amalga oshirasiz. Summa ish boshlanishidan oldin kelishiladi va ilovada qayd etiladi — shuning uchun keyin qo\'shimcha to\'lov paydo bo\'lmaydi.',
-  'Оплату вы производите напрямую мастеру. Сумма согласуется до начала работ и фиксируется в приложении — поэтому доплат по факту не возникает.',
-  'You pay the master directly. The amount is agreed before work starts and recorded in the app — so no surprise charges appear afterwards.',
+  'To\'lovni naqd pul yoki bank kartasi orqali amalga oshirishingiz mumkin. Summa ish boshlanishidan oldin kelishiladi va ilovada qayd etiladi — shuning uchun keyin qo\'shimcha to\'lov paydo bo\'lmaydi.',
+  'Оплатить можно наличными или банковской картой. Сумма согласуется до начала работ и фиксируется в приложении — поэтому доплат по факту не возникает.',
+  'You can pay in cash or by bank card. The amount is agreed before work starts and recorded in the app — so no surprise charges appear afterwards.',
   6
 );
-// ⚠️ TASDIQLASH KERAK — TZ dagi O5-savol (qamrov). Matn neytral yozilgan.
 insertFaq.run(
-  'Qaysi shaharlarda ishlaydi?',
-  'В каких городах работает?',
-  'Which cities do you operate in?',
-  'Hozircha Toshkent shahri va uning atrofida ishlaymiz. Ustalar tarmog\'i kengaygani sari yangi shaharlar qo\'shiladi — yangiliklarni ilovada va Telegram kanalimizda e\'lon qilamiz.',
-  'Сейчас мы работаем в Ташкенте и пригородах. По мере роста сети мастеров будут добавляться новые города — анонсы публикуем в приложении и нашем Telegram-канале.',
-  'Right now we operate in Tashkent and the surrounding area. New cities will be added as the network of masters grows — announcements appear in the app and our Telegram channel.',
+  'Qaysi hududlarda ishlaydi?',
+  'В каких регионах работает?',
+  'Which regions do you operate in?',
+  'UstaHub O\'zbekiston bo\'ylab — barcha viloyatlarda ishlaydi. Qaysi shaharda bo\'lmang, ilovada yoningizdagi ustalarni topasiz.',
+  'UstaHub работает по всему Узбекистану — во всех областях. В каком бы городе вы ни находились, в приложении найдёте мастеров рядом с вами.',
+  'UstaHub operates across Uzbekistan — in every region. Whichever city you are in, the app will show you masters nearby.',
   7
 );
 insertFaq.run(
