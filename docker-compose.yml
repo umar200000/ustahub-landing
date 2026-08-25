@@ -6,7 +6,8 @@ services:
         NEXT_PUBLIC_API_URL: https://ustahub.net/api
     container_name: ustahub-landing-frontend
     ports:
-      - "3002:3000"
+      # Только localhost: Docker обходит UFW, публикация на 0.0.0.0 открывает порт в интернет.
+      - "127.0.0.1:3002:3000"
     restart: unless-stopped
     networks:
       - landing_network
@@ -16,7 +17,8 @@ services:
       context: ./backend
     container_name: ustahub-landing-backend
     ports:
-      - "5001:5000"
+      # Только localhost: см. комментарий выше.
+      - "127.0.0.1:5001:5000"
     environment:
       - PORT=5000
       - NODE_ENV=production
