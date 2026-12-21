@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, ArrowUp, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUp, Send, Building2 } from 'lucide-react';
 import Link from 'next/link';
 import { footer as footerContent, t as tr } from '@/lib/content';
 
@@ -67,9 +67,13 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
 
             {/* Contact info */}
             <div className="space-y-3">
-              <a href="tel:+998997830123" className="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors">
-                <Phone size={16} className="text-primary-400" />
-                +998 (99) 783 01 23
+              <div className="flex items-start gap-3 text-sm text-gray-300 font-medium">
+                <Building2 size={16} className="text-primary-400 mt-0.5 shrink-0" />
+                {tr(footerContent.company, lang)}
+              </div>
+              <a href={footerContent.phone.href} className="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors">
+                <Phone size={16} className="text-primary-400 shrink-0" />
+                {footerContent.phone.display}
               </a>
               {settings.email && (
                 <a href={`mailto:${settings.email}`} className="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors">
@@ -77,12 +81,12 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
                   {settings.email}
                 </a>
               )}
-              {settings[`address_${lang}`] && (
-                <div className="flex items-center gap-3 text-sm text-gray-400">
-                  <MapPin size={16} className="text-primary-400" />
-                  {settings[`address_${lang}`]}
-                </div>
-              )}
+              {/* Yuridik manzil — rekvizitlardan; admin sozlamasidagi manzil
+                  bo'sh yoki eski bo'lishi mumkin, shuning uchun unga tayanilmaydi. */}
+              <div className="flex items-start gap-3 text-sm text-gray-400 max-w-sm">
+                <MapPin size={16} className="text-primary-400 mt-0.5 shrink-0" />
+                {tr(footerContent.address, lang)}
+              </div>
             </div>
           </div>
 
@@ -107,7 +111,9 @@ export default function Footer({ settings = {}, appLinks = [], lang = 'uz' }) {
         <div className="py-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-gray-500 text-center sm:text-left">
             <p>&copy; {new Date().getFullYear()} UstaHub. {tr(footerContent.rights, lang)}</p>
-            <p className="text-gray-600 mt-1">{tr(footerContent.legal, lang)}</p>
+            <p className="mt-1">
+              {tr(footerContent.company, lang)} · {tr(footerContent.taxId, lang)}
+            </p>
           </div>
 
           {/* Social links */}

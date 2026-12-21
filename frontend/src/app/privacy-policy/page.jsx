@@ -47,7 +47,7 @@ const content = {
       },
       {
         heading: '10. Aloqa',
-        text: 'Savollaringiz bo\'lsa, biz bilan bog\'laning:\n📧 info@ustahub.uz\n📞 +998 71 200 00 00\n📍 Toshkent, O\'zbekiston',
+        text: 'Savollaringiz bo\'lsa, biz bilan bog\'laning:\n📧 info@ustahub.uz\n📞 +998 (99) 783 01 23\n📍 «ORBISNOVA» MChJ, Toshkent shahri, Yakkasaroy tumani, Rakat MFY, At Termiziy 1-tor ko‘chasi, 41, 43-uy',
       },
     ],
   },
@@ -94,7 +94,7 @@ const content = {
       },
       {
         heading: '10. Контакты',
-        text: 'Если у вас есть вопросы, свяжитесь с нами:\n📧 info@ustahub.uz\n📞 +998 71 200 00 00\n📍 Ташкент, Узбекистан',
+        text: 'Если у вас есть вопросы, свяжитесь с нами:\n📧 info@ustahub.uz\n📞 +998 (99) 783 01 23\n📍 ООО «ORBISNOVA», г. Ташкент, Яккасарайский район, МФЙ Ракат, 1-й тупик ул. Ат-Термизий, дома 41, 43',
       },
     ],
   },
@@ -141,7 +141,7 @@ const content = {
       },
       {
         heading: '10. Contact Us',
-        text: 'If you have questions, please contact us:\n📧 info@ustahub.uz\n📞 +998 71 200 00 00\n📍 Tashkent, Uzbekistan',
+        text: 'If you have questions, please contact us:\n📧 info@ustahub.uz\n📞 +998 (99) 783 01 23\n📍 ORBISNOVA LLC, Tashkent, Yakkasaray district, Rakat MFY, At-Termiziy 1st dead-end street, bldg. 41, 43',
       },
     ],
   },

@@ -616,11 +616,24 @@ export const footer = {
     ],
   },
   rights: { uz: 'Barcha huquqlar himoyalangan.', ru: 'Все права защищены.', en: 'All rights reserved.' },
-  // Yuridik shaxs rekvizitlari — davlat ro'yxatidan o'tkazish guvohnomasi (30.07.2025)
-  legal: {
-    uz: '«ORBISNOVA» MChJ · STIR: 312 317 490 · Buxoro viloyati, Buxoro shahri, Jalol Ikromiy MFY, Chitbofon ko\'chasi, 2-uy',
-    ru: 'ООО «ORBISNOVA» · ИНН: 312 317 490 · Бухарская обл., г. Бухара, МФЙ Жалол Икромий, ул. Читбофон, 2',
-    en: 'ORBISNOVA LLC · TIN: 312 317 490 · Bukhara region, Bukhara, Jalol Ikromiy MFY, Chitbofon street 2',
+  // Yuridik shaxs rekvizitlari — kompaniyaning rasmiy rekvizit varag'idan
+  // ("8. Rekvizit", 2026-12). Manzil o'zgarsa faqat shu yer yangilanadi:
+  // footer ham, maxfiylik siyosati ham shu yerdan oladi.
+  phone: { display: '+998 (99) 783 01 23', href: 'tel:+998997830123' },
+  company: {
+    uz: '«ORBISNOVA» MChJ',
+    ru: 'ООО «ORBISNOVA»',
+    en: 'ORBISNOVA LLC',
+  },
+  address: {
+    uz: 'Toshkent shahri, Yakkasaroy tumani, Rakat MFY, At Termiziy 1-tor ko‘chasi, 41, 43-uy',
+    ru: 'г. Ташкент, Яккасарайский район, МФЙ Ракат, 1-й тупик ул. Ат-Термизий, дома 41, 43',
+    en: 'Tashkent, Yakkasaray district, Rakat MFY, At-Termiziy 1st dead-end street, bldg. 41, 43',
+  },
+  taxId: {
+    uz: 'STIR: 312 317 490',
+    ru: 'ИНН: 312 317 490',
+    en: 'TIN: 312 317 490',
   },
 };
 
