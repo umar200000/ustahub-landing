@@ -1,10 +1,7 @@
 const db = require('./database');
-const bcrypt = require('bcryptjs');
 
-// Seed admin
-const adminPassword = bcrypt.hashSync('admin123', 10);
-const insertAdmin = db.prepare('INSERT OR IGNORE INTO admins (username, password) VALUES (?, ?)');
-insertAdmin.run('admin', adminPassword);
+// Admin bu yerda yaratilmaydi: parol repoda turmasligi kerak.
+// Yaratish/almashtirish: node set-admin-password.js  (README ga qarang)
 
 // Seed hero
 // Hero sarlavhasi ataylab bazaga yozilmaydi: frontend uni

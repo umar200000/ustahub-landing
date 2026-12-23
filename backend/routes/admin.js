@@ -4,7 +4,28 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../database');
 
-const JWT_SECRET = 'ustahub-admin-secret-key-2024';
+const { JWT_SECRET } = require('../auth-config');
+
+// Parol terib ko'rishni sekinlashtirish: bitta manzildan 15 daqiqada 5 ta xato urinish.
+// Xotirada saqlanadi — bitta jarayon uchun yetarli, qayta ishga tushganda tozalanadi.
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILURES = 5;
+const loginFailures = new Map();
+
+function clientKey(req) {
+  return (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || 'unknown';
+}
+function isLocked(key) {
+  const f = loginFailures.get(key);
+  if (!f) return false;
+  if (Date.now() - f.first > LOGIN_WINDOW_MS) { loginFailures.delete(key); return false; }
+  return f.count >= LOGIN_MAX_FAILURES;
+}
+function noteFailure(key) {
+  const f = loginFailures.get(key);
+  if (!f || Date.now() - f.first > LOGIN_WINDOW_MS) loginFailures.set(key, { first: Date.now(), count: 1 });
+  else f.count += 1;
+}
 
 // Auth middleware
 function authMiddleware(req, res, next) {
@@ -22,12 +43,22 @@ function authMiddleware(req, res, next) {
 
 // Login
 router.post('/login', (req, res) => {
-  const { username, password } = req.body;
+  const key = clientKey(req);
+  if (isLocked(key)) {
+    return res.status(429).json({ error: 'Too many attempts. Try again later.' });
+  }
+
+  const { username, password } = req.body || {};
+  if (typeof username !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ error: 'Username and password required' });
+  }
   const admin = db.prepare('SELECT * FROM admins WHERE username = ?').get(username);
 
   if (!admin || !bcrypt.compareSync(password, admin.password)) {
+    noteFailure(key);
     return res.status(401).json({ error: 'Invalid credentials' });
   }
+  loginFailures.delete(key);
 
   const token = jwt.sign({ id: admin.id, username: admin.username }, JWT_SECRET, { expiresIn: '24h' });
   res.json({ token, username: admin.username });

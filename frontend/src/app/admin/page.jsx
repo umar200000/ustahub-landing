@@ -82,7 +82,7 @@ export default function AdminDashboard() {
           </div>
           <div className="p-4 bg-purple-50 rounded-xl">
             <p className="font-medium text-purple-700 mb-1">Admin login</p>
-            <code className="text-purple-600 text-xs">admin / admin123</code>
+            <code className="text-purple-600 text-xs">node set-admin-password.js</code>
           </div>
           <div className="p-4 bg-amber-50 rounded-xl">
             <p className="font-medium text-amber-700 mb-1">API hujjat</p>
