@@ -68,9 +68,9 @@ export default function Header({ settings = {}, lang = 'uz', onLangChange }) {
             {/* Right side */}
             <div className="hidden lg:flex items-center gap-3">
               {/* Phone */}
-              <a href="tel:+998997830123" className={`flex items-center gap-2 text-sm font-medium ${scrolled ? 'text-gray-700' : 'text-white/90'}`}>
+              <a href="tel:+998971379722" className={`flex items-center gap-2 text-sm font-medium ${scrolled ? 'text-gray-700' : 'text-white/90'}`}>
                 <Phone size={16} />
-                +998 (99) 783 01 23
+                +998 (97) 137 97 22
               </a>
 
               {/* Become a master */}

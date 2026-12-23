@@ -619,7 +619,7 @@ export const footer = {
   // Yuridik shaxs rekvizitlari — kompaniyaning rasmiy rekvizit varag'idan
   // ("8. Rekvizit", 2026-12). Manzil o'zgarsa faqat shu yer yangilanadi:
   // footer ham, maxfiylik siyosati ham shu yerdan oladi.
-  phone: { display: '+998 (99) 783 01 23', href: 'tel:+998997830123' },
+  phone: { display: '+998 (97) 137 97 22', href: 'tel:+998971379722' },
   company: {
     uz: '«ORBISNOVA» MChJ',
     ru: 'ООО «ORBISNOVA»',
